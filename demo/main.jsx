@@ -8,10 +8,13 @@ import {
   RotateCcw,
   Volume2,
   CheckCircle2,
+  Copy,
+  Terminal,
 } from "lucide-react";
 import { Button } from "./ui/button";
 import { FluidHoverHighlight } from "./ui/fluid-hover-highlight";
 import { useFluidHover } from "./ui/hooks/use-fluid-hover";
+import brief from "./brief.md";
 import coffee from "./art/coffee.png";
 import tea from "./art/tea.png";
 import water from "./art/water.png";
@@ -594,6 +597,48 @@ function Kissa({ withSkill, restart }) {
   );
 }
 
+function BuilderPrompt() {
+  const [status, setStatus] = useState("");
+  const text = useRef(null);
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(brief.trim());
+      setStatus("Copied");
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(text.current);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      setStatus("Text selected. Use your device’s Copy command.");
+    }
+  }
+  return (
+    <details className="brief" onToggle={() => setStatus("")}>
+      <summary>
+        <Terminal size={19} aria-hidden="true" />
+        <span>Design onboarding for my Japanese learning app.
+          <small>Help beginners order coffee in Tokyo.</small>
+        </span>
+        <span className="expand">Full prompt</span>
+        <ChevronDown size={18} aria-hidden="true" />
+      </summary>
+      <div className="brief-body">
+        <p ref={text}>{brief.trim()}</p>
+        <div className="brief-actions">
+          <span role="status">{status}</span>
+          <Button type="button" size="compact" className="copy" onClick={copy}>
+            <Copy size={15} aria-hidden="true" /> Copy prompt
+          </Button>
+        </div>
+        <p>Two fresh AI chats got this brief. Only the second used the skill.
+          {" "}<a href="https://github.com/lumpinif/high-converting-onboarding/tree/main/demo">See the original designs</a>
+        </p>
+      </div>
+    </details>
+  );
+}
+
 function App() {
   const [runs, reset] = useState([0, 0]);
   const [view, select] = useState(0);
@@ -612,8 +657,9 @@ function App() {
     <MotionConfig reducedMotion="user">
       <main>
         <h1 className="sr">
-          Order coffee in Japanese. Compare two first runs.
+          Compare two onboarding designs from one AI prompt.
         </h1>
+        <BuilderPrompt />
         <nav aria-label="Choose a version">
           {[0, 1].map((i) => (
             <button

@@ -15,7 +15,7 @@ const bundle = await build({
   legalComments: "inline",
   outdir: "dist",
   metafile: true,
-  loader: { ".woff2": "dataurl", ".png": "dataurl" },
+  loader: { ".md": "text", ".woff2": "dataurl", ".png": "dataurl" },
   define: { "process.env.NODE_ENV": '"production"' },
 });
 const notices = new Set([
@@ -39,6 +39,7 @@ for (const file of Object.keys(bundle.metafile.inputs)) {
 const file = (ext) => bundle.outputFiles.find((f) => f.path.endsWith(ext)).text;
 mkdirSync("dist", { recursive: true });
 const wallpaper = process.env.DESKTOP;
+const dark = wallpaper && process.env.DESKTOP_TONE === "dark";
 const background = wallpaper
   ? "body{background-image:url(data:image/webp;base64," +
     read(wallpaper).toString("base64") +
@@ -46,5 +47,5 @@ const background = wallpaper
   : "";
 writeFileSync(
   wallpaper ? "dist/kissa-desktop.html" : "dist/kissa.html",
-  `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="description" content="Try both Kissa prototypes. One starts with preferences and one starts with a Japanese coffee order."><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kissa · Two ways to learn your first order</title><style>${file("css")}${background}</style></head><body><div id="root"></div><script>${file("js").replaceAll("</script", "<\\/script")}</script><script type="text/plain" id="licenses">${[...notices].join("\n\n")}</script></body></html>`,
+  `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="description" content="Give an AI agent one onboarding brief. Try the two designs, with and without the skill, then copy the prompt to run your own comparison."><meta name="viewport" content="width=device-width,initial-scale=1"><title>One AI prompt, two onboarding flows · Kissa</title><style>${file("css")}${background}</style></head><body class="${dark ? "dark-wallpaper" : ""}"><div id="root"></div><script>${file("js").replaceAll("</script", "<\\/script")}</script><script type="text/plain" id="licenses">${[...notices].join("\n\n")}</script></body></html>`,
 );
