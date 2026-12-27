@@ -47,3 +47,35 @@ This is a targeted synthesis, not a systematic review. Follow the linked sources
 - [Google's HEART framework](https://research.google/pubs/measuring-the-user-experience-on-a-large-scale-user-centered-metrics-for-web-applications/) connects goals to signals and metrics. Map “my teammate can take over” to a completed handoff. An invitation is an intermediate signal.
 - [Detecting Network Effects](https://doi.org/10.1145/3097983.3098192) explores interference between experimental units. If a treated manager changes a colleague's experience, individual randomization may contaminate the control. Check cross-team membership even with workspace assignment.
 - [Microsoft's pre-experiment guidance](https://www.microsoft.com/en-us/research/articles/patterns-of-trustworthy-experimentation-pre-experiment-stage/) and [experiment checks](https://learn.microsoft.com/en-us/xbox/playfab/live-service-management/game-configuration/experiments/experimentation-keys) inform the [measurement procedure](measurement.md). A suspicious split can indicate missing observations. Fix the instrumentation before drawing conclusions.
+
+## Where the psychology changes the recommendation
+
+### Choice can motivate and overwhelm
+
+[Patall, Cooper and Robinson](https://pubmed.ncbi.nlm.nih.gov/18298272/) synthesized 41 studies on choice and motivation. Effects varied by setting and kind of choice. Read this alongside the choice-overload review above. Control over the outcome can be valuable even when choosing a technical setting is hard.
+
+**Test.** In a podcast editor, let people choose their own audio or a sample. Keep technical settings editable behind a preview. Compare against asking for sample rate and compression first. Measure original exports, corrections and understanding of the output. If professionals immediately undo the default, give them direct access to presets.
+
+### An accepted default may be a misunderstood endorsement
+
+[The defaults meta-analysis by Jachimowicz et al.](https://www.cambridge.org/core/journals/behavioural-public-policy/article/when-and-why-defaults-influence-decisions-a-metaanalysis-of-default-effects/67AF6972CFB52698A60B6BD94B70C2C0) describes variation in how defaults influence behavior, including when people interpret them as recommendations. Acceptance alone cannot establish fit.
+
+**Test.** Compare a reversible suggested layout with an active choice. Ask people to predict the result. Check reversals and task errors. Keep spending, data sharing and invitations behind explicit decisions in both arms.
+
+### Beginners and experts may need opposite treatments
+
+[Kalyuga et al.](https://doi.org/10.1207/S15326985EP3801_4) describe how guidance that helps novices can interfere with skilled performance. [Karpicke and Roediger](https://pubmed.ncbi.nlm.nih.gov/18276894/) found a benefit from repeated retrieval for later vocabulary recall. Familiarity during a walkthrough can hide weak recall.
+
+**Test.** For a new shortcut, compare an inline hint with optional help. Let people try a different item unaided later. Use experience measured before assignment and separate accuracy from speed. For rare tasks, optimize finding help again instead of testing memory.
+
+### A missing action may have no psychological cause
+
+[Duolingo's Android performance report](https://blog.duolingo.com/android-app-performance/) describes slow starts on entry-level hardware. In early 2024, 39% of users on those devices waited more than five seconds for startup. [GOV.UK's assisted digital guidance](https://www.gov.uk/service-manual/helping-people-to-use-your-service/assisted-digital-support-introduction) covers barriers such as internet access.
+
+**Test.** Split entry, first usable state and first action. Reproduce a cold start on a slow connection. If people disappear before controls work, test startup and recovery before changing the welcome message.
+
+### Quality and repeat use can disagree with activation
+
+[Wikimedia's randomized newcomer experiment](https://www.mediawiki.org/wiki/NEWTEA) studied Growth features across four pilot wikis. The team estimated first article editing rose from 21.6% to 24.1%, a gain of 2.5 percentage points or about 11.6% relative. They also checked edits that survived reversion. They could not detect a direct change in retention. Their retention estimate relied on the activation result.
+
+**Test.** Pair an initial submission with an independent quality check, such as a document accepted without rework. Track later use directly. If it is too rare to estimate, separate forecasts from observed results. Keep the quality threshold fixed so an easier first task does not silently redefine success.
