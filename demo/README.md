@@ -1,6 +1,8 @@
-# One coffee, two first runs
+# One AI prompt, two onboarding flows
 
-[Open Kissa](https://lumpinif.github.io/high-converting-onboarding/) · [Watch the comparison](https://github.com/lumpinif/high-converting-onboarding/releases/download/v1.1.0/Kissa.mp4) · [Download the offline demo](https://github.com/lumpinif/high-converting-onboarding/releases/download/v1.1.0/Kissa.html)
+[Open Kissa](https://lumpinif.github.io/high-converting-onboarding/) · [Watch the comparison](https://github.com/lumpinif/high-converting-onboarding/releases/download/v1.2.0/Onboarding.mp4) · [Download the offline demo](https://github.com/lumpinif/high-converting-onboarding/releases/download/v1.2.0/Kissa.html)
+
+Open **Full prompt** to read or copy the exact brief. The short request shown in the video and on the collapsed card summarizes it.
 
 Try the default path in both windows. On a phone, switch versions at the top. Each side keeps its place until you restart it or reload the page. Pick **Ocha** once, then order coffee. When the words disappear, try saying the order before you reveal it.
 
@@ -13,11 +15,13 @@ Try the default path in both windows. On a phone, switch versions at the top. Ea
 
 The default path takes four clicks to reach the plan without the skill and five with it, excluding the wrong answer in the film. The skill moves practice earlier and asks for one extra retrieval attempt. That trade-off may help a novice. An experienced traveler may prefer the shorter route. Neither flow tests spoken pronunciation.
 
-## Why the words disappear at 0:11
+## Why the words disappear at 0:17
 
 Picking the right line from a menu and saying it to a barista are different tasks. In the second window you can try the latter privately, then check the answer. Kissa cannot tell if you spoke. A tap on **Show answer** records nothing about your ability.
 
 In a [foreign vocabulary study](https://pubmed.ncbi.nlm.nih.gov/18276894/), repeated retrieval after a correct response helped students recall words later. In [experiments with prose](https://pubmed.ncbi.nlm.nih.gov/16507066/), restudying helped more on a five-minute test, while retrieval helped more after two days or a week. Neither study tested a single prompt in onboarding.
+
+## How to test it
 
 To isolate this idea, keep the rest of the lesson identical. Randomly show either the phrase again or the same short opportunity to recall it. Two days later, ask both groups to order a coffee without a word bank. Use the same scoring rule and follow-up invitation for both. Report who came back, who could do it, and who left during onboarding. Missing follow-ups leave real ability unknown.
 
@@ -27,7 +31,9 @@ We fixed the [product brief](brief.md) in commit `9a3dbc7`. Two fresh agents usi
 
 One implementation uses the same controls, typography, original 3D models and device audio for both. We shortened labels, dropped an unverified time promise, added Japanese script beside the pronunciation guide and replaced the illustrated café with the same cup in both windows. We retained the proposed order, defaults, answer formats and next steps. The layouts adapt from mobile to a two-window desktop comparison.
 
-The film uses real browser interactions. We sampled the browser's transitions, edited timing, and added pointers, magnification and original sound cues. [The fixed view](https://github.com/lumpinif/high-converting-onboarding/releases/download/v1.1.0/Kissa-clean.mp4) omits magnification. The recording has no narration. In the demo, playback uses a Japanese voice on the device when available. Otherwise the app shows a pronunciation guide. No microphone, login, analytics or notification permission is needed.
+The film opens with a condensed illustration of the builder’s prompt. The two app windows use real browser interactions. We sampled the browser’s transitions, edited timing and added pointers, magnification and sound. The synthetic English narrator is Ethan from Fish Audio S3 Pro. [Audio credits](https://github.com/lumpinif/high-converting-onboarding/releases/download/v1.2.0/Credits.txt) include the score, café ambience and effects. An [earlier fixed view](https://github.com/lumpinif/high-converting-onboarding/releases/download/v1.1.0/Kissa-clean.mp4) omits narration and magnification.
+
+In the demo, playback uses a Japanese voice on the device when available. Otherwise the app shows a pronunciation guide. No microphone, login, analytics or notification permission is needed.
 
 This is one pair of design outputs. The differences can reflect model variability and implementation choices. To test a product effect, assign first-time learners before entry and give each the same independent follow-up task. Keep the prompt, scoring, time window and access to hints consistent. Compare success per assigned learner, completion time, early exits and later practice.
 
@@ -40,6 +46,6 @@ npm ci
 npm run build
 ```
 
-Open `dist/kissa.html` directly. The default build uses a neutral desktop. To embed your own WebP background, set the `DESKTOP` environment variable to its file path before building. This creates `dist/kissa-desktop.html`. The film and hosted demo use Felix's BarClock desktop. The wallpaper is separate from the MIT-licensed project code.
+Open `dist/kissa.html` directly. The default build uses a neutral desktop. To embed your own WebP background, set the `DESKTOP` environment variable to its file path before building. This creates `dist/kissa-desktop.html`. For a dark image, also set `DESKTOP_TONE=dark` to improve label contrast. The film and hosted demo use the marigold still life from Felix’s wallpaper collection. The wallpaper is separate from the MIT-licensed project code.
 
 The checked-in cup images were rendered from [cups.py](art/cups.py) with Blender 5.3. Rebuilding the app does not require Blender. The shared UI uses [Fluid Functionalism](https://www.fluidfunctionalism.com/) registry components with local import paths and CSS. See [the upstream license](ui/LICENSE). The generated HTML includes notices for bundled libraries and Inter.

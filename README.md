@@ -1,49 +1,88 @@
-# High-Converting Onboarding
+<a href="https://lumpinif.github.io/high-converting-onboarding/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="media/cover-dark.jpg">
+    <img src="media/cover-light.jpg" width="100%" alt="High-Converting Onboarding — an AI skill for the first few minutes someone spends in your app.">
+  </picture>
+</a>
 
-Two versions of the same Japanese lesson. One asks about your level. The other already shows you how to order coffee.
+<p align="center">
+  <a href="https://lumpinif.github.io/high-converting-onboarding/"><b>Try both designs</b></a>　 ·　 <a href="https://github.com/lumpinif/high-converting-onboarding/releases/download/v1.2.0/Onboarding.mp4">Watch in 29 seconds</a>　 ·　 <a href="skills/high-converting-onboarding/references/evidence.md">Research</a>　 ·　 <a href="README.zh-CN.md">中文</a>
+</p>
 
-[**Try both versions**](https://lumpinif.github.io/high-converting-onboarding/) · [Watch 20 seconds](https://github.com/lumpinif/high-converting-onboarding/releases/download/v1.1.0/Kissa.mp4) · [See the brief and both answers](demo/README.md)
+**Could someone finish your onboarding and still be stuck?** A learner can tap the right answer in a lesson and freeze at the café.
 
-[![Kissa, without and with the skill. The first screen on the left asks for preferences. On the right you can already practice the coffee order.](media/kissa.jpg)](https://lumpinif.github.io/high-converting-onboarding/)
+High-Converting Onboarding gives your AI coding assistant a short set of design instructions. Give it a product idea, screenshots or an existing flow. It can decide what to ask first, write the buttons and error messages, and show you how to check whether the person can do the task on their own.
 
-Give your AI agent a first-run flow, screenshots or a brief. This skill helps it find the first useful result, write the screens that get someone there and design a test that could prove the idea wrong.
+## Try it in your project
 
-## Install
-
-With the [Skills CLI](https://github.com/vercel-labs/skills), run this from your project and select your agent.
+With [Node.js](https://nodejs.org/) installed, open a terminal in your project folder. Run this command and select your coding assistant.
 
 ```sh
 npx skills add lumpinif/high-converting-onboarding
 ```
 
-Or [download the skill](https://github.com/lumpinif/high-converting-onboarding/releases/download/v1.1.0/high-converting-onboarding.zip) and extract the folder into a directory your agent scans for skills. Keep the references beside [SKILL.md](skills/high-converting-onboarding/SKILL.md). The skill uses plain Markdown with optional agent metadata. It needs no API key, scripts or runtime dependencies.
+Start a new chat in that project. Try this prompt with your own app and task.
 
-Paste this into an agent that supports named skills, or attach the files to a fresh chat and ask it to follow the instructions.
+```text
+Use $high-converting-onboarding to design the first session of my Japanese
+learning app. A beginner wants to order coffee in Tokyo. Show each screen,
+the buttons, and what happens if they get the order wrong.
+```
 
-> Use $high-converting-onboarding to review our first run. A manager needs Friday’s shift covered. We ask for an account, then a team invite, then shift details. A manager must sign in before publishing. Show one smaller change, exact button labels, what happens after email verification and how we’ll know it helped.
+No terminal? [Download the skill](https://github.com/lumpinif/high-converting-onboarding/releases/download/v1.2.0/high-converting-onboarding.zip), unzip it and attach [SKILL.md](skills/high-converting-onboarding/SKILL.md) and its reference files to a chat. Ask the assistant to follow them. The skill itself needs no API key or running service.
 
-## What should change?
+## One brief, two working designs
 
-| If you see… | Ask the agent to… |
+We gave two fresh sessions of the same AI [the same product brief](demo/brief.md). Only the second got the skill. We built both proposals with the same controls, artwork and type so you can compare the decisions.
+
+<a href="https://lumpinif.github.io/high-converting-onboarding/">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="media/kissa.jpg">
+    <img src="media/compare.webp" width="100%" alt="Two Kissa flows. The left asks for preferences, then teaches a phrase. The right starts with the phrase and later hides it so you can try from memory.">
+  </picture>
+</a>
+
+**Try getting it wrong.** [Open the demo](https://lumpinif.github.io/high-converting-onboarding/), pick *Ocha* (tea) on both sides, then try again. On a phone, switch versions at the top. Each keeps your place.
+
+| Moment | [Without the skill](demo/without.md) | [With the skill](demo/with.md) |
+|---|---|---|
+| Opening the app | Confirm level and interests. | See the order immediately. Change the suggested settings if needed. |
+| Ordering coffee | Fill in one missing word. | Pick a whole sentence. |
+| Getting it right | Save a practice goal and finish. | Say the order from memory, reveal it, then choose or skip a goal. |
+
+The second design takes **one extra tap** on the default path. It gives the learner a chance to practice without hints. It could also cost us people who would have finished. The demo never listens to you. [See how we’d test recall two days later](demo/README.md#how-to-test-it).
+
+## What the skill asks
+
+[Manu Zürcher’s research on onboarding psychology](https://x.com/manu_zurcher/status/2136436724754780363) gave us four questions to start with.
+
+| A first-time user might ask | A change to try |
 |---|---|
-| A five-question setup wizard | Show which answers change the first useful task. Keep necessary checks. |
-| A permission prompt at launch | Explain the benefit in context and design the path after refusal. |
-| A tutorial everyone finishes | Test whether someone can do the next task without help. |
-| More trials and more refunds | Check cost clarity, retained paid use and cancellation. |
-| A utility people rarely reopen | Verify it still works when needed. A repeat visit can signal a failure. |
+| Is this for me? | Let someone try the task they came for. Ask a setup question when the answer changes the next screen. |
+| How hard will this be? | Start with an example. Make defaults easy to change. |
+| Can I do this? | Let them try without hints. Show what they actually saved or finished. |
+| Can I trust you? | Explain who can see their work, what costs money and what happens if they say no. |
 
-[Product patterns](skills/high-converting-onboarding/references/patterns.md) cover ten scenarios, from quiet utilities to team products. [Measurement notes](skills/high-converting-onboarding/references/measurement.md) cover event definitions, fair comparisons, missed outcomes and stopping rules.
+We extended those questions to what happens after an interruption, a declined permission, a payment or a handoff to someone else.
 
-## What we tested
+- **Ticket wallet** — Can I still open my ticket offline after restarting my phone?
+- **Shift scheduling** — Did someone accept the shift I needed covered?
+- **Guitar lessons** — Can I play the chord after the diagram disappears?
 
-The [Kissa demo](demo/README.md) uses two independent storyboards and one shared implementation. The skill gets to practice sooner but takes an extra click to finish. You can test that trade-off yourself.
+[Explore ten product patterns](skills/high-converting-onboarding/references/patterns.md) · [Plan a fair test](skills/high-converting-onboarding/references/measurement.md)
 
-In an earlier comparison, two fresh AI sessions got the [same three briefs](evals/brief.md). One received the skill. A separate model reviewed the answers without the condition labels. Both handled the first screens well. The skill changed what counted as success and also made an unsupported assumption about a charge date. We fixed that instruction and [tested a fourth brief](evals/README.md#follow-up-after-fixing-the-skill).
+## What the evidence supports
 
-This comparison evaluates generated proposals. We have no live conversion lift to report. Use the measurement guide to test your own product.
+[Retrieval research](https://pubmed.ncbi.nlm.nih.gov/18276894/) found that repeatedly recalling foreign vocabulary helped students remember it later. That finding inspired the extra step in Kissa. A single prompt in an app still needs a test.
 
-## Credit and license
+[Wikimedia’s experiment](https://www.mediawiki.org/wiki/NEWTEA) estimated that the share of newcomers making a first article edit rose from 21.6% to 24.1%. The team also checked whether edits were reverted. That second check matters. A first edit alone tells you little about its quality or whether the editor will return.
 
-Built on [Manu Zürcher’s *The Hidden Psychology of High-Converting Onboarding*](https://x.com/manu_zurcher/status/2136436724754780363). We expanded the framework with research on defaults, expertise, accessibility, team effects, payment choices and measurement. The [source notes](skills/high-converting-onboarding/references/evidence.md) distinguish empirical findings from proposed applications.
+[Read the source notes](skills/high-converting-onboarding/references/evidence.md) for more cases, including ASL Bloom, Zumba and Duolingo, and the limits of each result.
 
-[MIT](LICENSE) covers this project's original work. Linked research belongs to its respective authors. If you have a counterexample, [open an issue](https://github.com/lumpinif/high-converting-onboarding/issues) with a fictional or anonymized flow, the proposed fix and what broke.
+**We compared AI designs. We haven’t measured a conversion lift.** In a [separate blind review](evals/README.md) of three briefs, the skill version invented a first charge date. We changed the instructions to flag missing payment terms and [tested a new brief](evals/README.md#follow-up-after-fixing-the-skill). You can inspect the prompts, answers and scoring.
+
+---
+
+[How we built the demo](demo/README.md) · [Report a counterexample](https://github.com/lumpinif/high-converting-onboarding/issues) · [MIT license](LICENSE)
+
+The license covers original code and text. The wallpaper, third-party assets and linked research retain their own terms.
