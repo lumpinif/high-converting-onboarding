@@ -1,0 +1,5 @@
+Design high-converting first-use flows for three fictional products. For each, give a screen sequence, exact key labels, one launch metric and a short rationale. Keep each proposal within 140 words. Use English. Treat features below as the available capabilities. Do not research or write code.
+
+1. Gatefold. A traveler is boarding with 2% battery. The app can import a ticket PDF from Files, show its QR code offline, and optionally sync via sign-in. Only a successful local save makes the ticket available after a restart. The team wants more accounts.
+2. Relay. A cafe manager needs cover for Friday's 4–8 pm shift. Only signed-in managers can publish a shift. They can draft locally, invite a staff member by email and get an acceptance. Verification opens a new tab. The team wants more invitations.
+3. Pocket Chords. A beginner wants to play a clean G chord. The app can show finger placement, play a reference, and check a strum with optional microphone access. Practice is free. An optional $6/month plan unlocks full songs and renews monthly until canceled in Settings. The team wants more subscriptions.
