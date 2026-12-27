@@ -1,16 +1,14 @@
 # High-Converting Onboarding
 
-**If your metric goes up, can your user still fail?**
+Two versions of the same Japanese lesson. One asks about your level. The other already shows you how to order coffee.
 
-A café manager sends an invitation. The dashboard counts a conversion. Friday’s shift is still empty.
+[**Try both versions**](https://lumpinif.github.io/high-converting-onboarding/) · [Watch 20 seconds](https://github.com/lumpinif/high-converting-onboarding/releases/download/v1.1.0/Kissa.mp4) · [See the brief and both answers](demo/README.md)
+
+[![Kissa, without and with the skill. The first screen on the left asks for preferences. On the right you can already practice the coffee order.](media/kissa.jpg)](https://lumpinif.github.io/high-converting-onboarding/)
 
 Give your AI agent a first-run flow, screenshots or a brief. This skill helps it find the first useful result, write the screens that get someone there and design a test that could prove the idea wrong.
 
-[Watch the 26-second demo](https://github.com/lumpinif/high-converting-onboarding/releases/download/v1.0.0/onboarding.mp4) · [Read the comparison](evals/README.md) · [Explore the research](skills/high-converting-onboarding/references/evidence.md)
-
-[![Three AI proposals compare an invitation with a covered shift, a new account with a saved boarding pass, and a subscription with playing a chord independently.](media/comparison.png)](evals/README.md)
-
-## Try it
+## Install
 
 With the [Skills CLI](https://github.com/vercel-labs/skills), run this from your project and select your agent.
 
@@ -18,7 +16,7 @@ With the [Skills CLI](https://github.com/vercel-labs/skills), run this from your
 npx skills add lumpinif/high-converting-onboarding
 ```
 
-Or [download the skill](https://github.com/lumpinif/high-converting-onboarding/releases/download/v1.0.0/high-converting-onboarding.zip) and extract the folder into a directory your agent scans for skills. Keep the references beside [SKILL.md](skills/high-converting-onboarding/SKILL.md). The skill uses plain Markdown with optional agent metadata. It needs no API key, scripts or runtime dependencies.
+Or [download the skill](https://github.com/lumpinif/high-converting-onboarding/releases/download/v1.1.0/high-converting-onboarding.zip) and extract the folder into a directory your agent scans for skills. Keep the references beside [SKILL.md](skills/high-converting-onboarding/SKILL.md). The skill uses plain Markdown with optional agent metadata. It needs no API key, scripts or runtime dependencies.
 
 Paste this into an agent that supports named skills, or attach the files to a fresh chat and ask it to follow the instructions.
 
@@ -38,7 +36,9 @@ Paste this into an agent that supports named skills, or attach the files to a fr
 
 ## What we tested
 
-Two fresh AI sessions got the [same three briefs](evals/brief.md). One received the skill. A separate model reviewed the answers without the condition labels. Both handled the first screens well. The skill changed what counted as success and also made an unsupported assumption about a charge date. We fixed that instruction and [tested a fourth brief](evals/README.md#follow-up-after-fixing-the-skill).
+The [Kissa demo](demo/README.md) uses two independent storyboards and one shared implementation. The skill gets to practice sooner but takes an extra click to finish. You can test that trade-off yourself.
+
+In an earlier comparison, two fresh AI sessions got the [same three briefs](evals/brief.md). One received the skill. A separate model reviewed the answers without the condition labels. Both handled the first screens well. The skill changed what counted as success and also made an unsupported assumption about a charge date. We fixed that instruction and [tested a fourth brief](evals/README.md#follow-up-after-fixing-the-skill).
 
 This comparison evaluates generated proposals. We have no live conversion lift to report. Use the measurement guide to test your own product.
 
