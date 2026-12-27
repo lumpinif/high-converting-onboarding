@@ -14,7 +14,9 @@ import {
 import { Button } from "./ui/button";
 import { FluidHoverHighlight } from "./ui/fluid-hover-highlight";
 import { useFluidHover } from "./ui/hooks/use-fluid-hover";
-import brief from "./brief.md";
+import originalBrief from "./brief.md";
+import translatedBrief from "./brief.zh-CN.md";
+import { zh, t } from "./locale.js";
 import coffeeOrder from "./audio/coffee-please.mp3";
 import coffee from "./art/coffee.png";
 import tea from "./art/tea.png";
@@ -44,7 +46,8 @@ const lessons = {
   tea: ["Order tea", "Ocha o kudasai", "Tea, please."],
   takeaway: ["Coffee to go", "Mochikaeri de", "To go, please."],
 };
-const variantName = (withSkill) => (withSkill ? "With skill" : "Without skill");
+const variantName = (withSkill) =>
+  withSkill ? t("With skill") : t("Without skill");
 
 function Action({ children, onClick, secondary = false, ...props }) {
   return (
@@ -87,7 +90,7 @@ function Choices({ items, selected = [], onPick, label, mode, wrong }) {
           {selected.includes(s) && mode !== "levels" && (
             <Check size={16} strokeWidth={3} />
           )}
-          {s}
+          {t(s)}
         </button>
       ))}
     </div>
@@ -103,7 +106,9 @@ function Preference({ name, values, value, onChange }) {
         onChange={(e) => onChange(e.target.value)}
       >
         {values.map((v) => (
-          <option key={v}>{v}</option>
+          <option key={v} value={v}>
+            {t(v)}
+          </option>
         ))}
       </select>
       <ChevronDown size={15} />
@@ -195,7 +200,7 @@ function Kissa({ withSkill, restart, playback }) {
   const listen = (
     <button
       className="listen"
-      aria-label={withSkill ? "Listen" : "Hear it again"}
+      aria-label={withSkill ? t("Listen") : t("Hear it again")}
       onClick={play}
     >
       <Volume2 size={17} />
@@ -213,14 +218,14 @@ function Kissa({ withSkill, restart, playback }) {
   );
   const pron = (
     <span className="pron" role="status">
-      {spoken === syllables ? "Sound it out: " + spoken : ""}
+      {spoken === syllables ? t("Sound it out: ") + spoken : ""}
     </span>
   );
   const time = (
     <>
-      <h3>Daily practice</h3>
+      <h3>{t("Daily practice")}</h3>
       <Choices
-        label="Daily practice"
+        label={t("Daily practice")}
         mode="times"
         items={times}
         selected={[goal]}
@@ -251,7 +256,7 @@ function Kissa({ withSkill, restart, playback }) {
     >
       <header>
         {history.length > 0 ? (
-          <button className="icon" aria-label="Go back" onClick={back}>
+          <button className="icon" aria-label={t("Go back")} onClick={back}>
             <ChevronLeft size={18} />
           </button>
         ) : (
@@ -264,8 +269,8 @@ function Kissa({ withSkill, restart, playback }) {
         <button
           className="icon"
           onClick={restart}
-          title="Restart"
-          aria-label={"Restart " + variantName(withSkill)}
+          title={t("Restart")}
+          aria-label={t("Restart") + " " + variantName(withSkill)}
         >
           <RotateCcw size={15} />
         </button>
@@ -275,12 +280,12 @@ function Kissa({ withSkill, restart, playback }) {
         className="screen"
         tabIndex="-1"
         role="group"
-        aria-label={heading}
+        aria-label={t(heading)}
       >
         {screen === "learn" && withSkill && (
           <div className="prefs">
             <Preference
-              name="Japanese level"
+              name={t("Japanese level")}
               values={["Beginner", "I know some Japanese"]}
               value={harder ? "I know some Japanese" : "Beginner"}
               onChange={(s) => {
@@ -289,7 +294,7 @@ function Kissa({ withSkill, restart, playback }) {
               }}
             />
             <Preference
-              name="Interest"
+              name={t("Interest")}
               values={topics.slice(0, 2)}
               value={interest[0]}
               onChange={(s) => setInterest([s])}
@@ -300,7 +305,7 @@ function Kissa({ withSkill, restart, playback }) {
           <img
             key={sceneDrink}
             src={images[sceneDrink]}
-            alt={words[sceneDrink]}
+            alt={t(words[sceneDrink])}
             draggable="false"
           />
           {complete && (
@@ -316,21 +321,21 @@ function Kissa({ withSkill, restart, playback }) {
         <div key={screen} className={"content " + screen}>
           {screen === "setup" && (
             <>
-              <h2>Order coffee in Japanese</h2>
-              <p>A quick lesson for your trip to Tokyo.</p>
-              <h3>Japanese level</h3>
+              <h2>{t("Order coffee in Japanese")}</h2>
+              <p>{t("A quick lesson for your trip to Tokyo.")}</p>
+              <h3>{t("Japanese level")}</h3>
               <Choices
                 mode="levels"
                 items={levels}
-                label="Japanese level"
+                label={t("Japanese level")}
                 selected={[level]}
                 onPick={setLevel}
               />
-              <h3>Interests</h3>
+              <h3>{t("Interests")}</h3>
               <Choices
                 items={topics}
                 mode="interests"
-                label="Tokyo interests"
+                label={t("Tokyo interests")}
                 selected={interest}
                 onPick={toggle}
               />
@@ -341,7 +346,7 @@ function Kissa({ withSkill, restart, playback }) {
                     if (!harder) play();
                   }}
                 >
-                  Start my café lesson
+                  {t("Start my café lesson")}
                 </Action>
               </footer>
             </>
@@ -350,26 +355,26 @@ function Kissa({ withSkill, restart, playback }) {
             <>
               <div className="eyebrow">
                 {restaurant
-                  ? "After your meal"
+                  ? t("After your meal")
                   : withSkill
-                    ? "At the café"
-                    : "Listen and repeat"}
+                    ? t("At the café")
+                    : t("Listen and repeat")}
               </div>
               <h2 lang="ja">コーヒーをください</h2>
               <div className="spoken">
                 {voiceText}
                 {listen}
               </div>
-              <p className="translation">Coffee, please.</p>
+              <p className="translation">{t("Coffee, please.")}</p>
               {pron}
               <p className="tip">
                 {withSkill
-                  ? "Hold both long vowels in kōhī."
-                  : "Repeat the phrase out loud."}
+                  ? t("Hold both long vowels in kōhī.")
+                  : t("Repeat the phrase out loud.")}
               </p>
               <footer>
                 <Action onClick={() => go("order")}>
-                  {withSkill ? "Try it" : "Try ordering"}
+                  {withSkill ? t("Try it") : t("Try ordering")}
                 </Action>
               </footer>
             </>
@@ -377,16 +382,18 @@ function Kissa({ withSkill, restart, playback }) {
           {checking && (
             <>
               <div className="eyebrow">
-                {restaurant ? "After your meal" : "At the counter"}
+                {restaurant ? t("After your meal") : t("At the counter")}
               </div>
               <h2>
-                {withSkill ? "What would you like?" : "Ask for coffee, please."}
+                {withSkill
+                  ? t("What would you like?")
+                  : t("Ask for coffee, please.")}
               </h2>
               <p className="prompt">
-                {withSkill || harder ? "Order a coffee." : "_____ o kudasai"}
+                {withSkill || harder ? t("Order a coffee.") : "_____ o kudasai"}
               </p>
               <Choices
-                label="Your order"
+                label={t("Your order")}
                 mode="answers"
                 items={choices}
                 onPick={answer}
@@ -395,10 +402,12 @@ function Kissa({ withSkill, restart, playback }) {
               <div role="status" className="feedback">
                 {wrong && (
                   <>
-                    {wrong} means {words[wrong]}.{" "}
+                    {zh
+                      ? `${wrong} 是${t(words[wrong])}。`
+                      : `${wrong} means ${words[wrong]}. `}
                     {withSkill || spoken === syllables
-                      ? "Look for kōhī. Try again."
-                      : "Listen for kōhī. Try again."}
+                      ? t("Look for kōhī. Try again.")
+                      : t("Listen for kōhī. Try again.")}
                   </>
                 )}
               </div>
@@ -406,13 +415,13 @@ function Kissa({ withSkill, restart, playback }) {
           )}
           {screen === "success" && (
             <>
-              <div className="eyebrow good">Correct</div>
-              <h2>You ordered coffee.</h2>
+              <div className="eyebrow good">{t("Correct")}</div>
+              <h2>{t("You ordered coffee.")}</h2>
               <div className="phraseLine">
                 {voiceText}
                 <button
                   className="icon"
-                  aria-label="Hear the order"
+                  aria-label={t("Hear the order")}
                   onClick={play}
                 >
                   <Volume2 size={17} />
@@ -421,37 +430,37 @@ function Kissa({ withSkill, restart, playback }) {
               {pron}
               {withSkill ? (
                 <p className="challengeTip">
-                  Now try saying it without the words.
+                  {t("Now try saying it without the words.")}
                 </p>
               ) : (
                 time
               )}
               <footer>
                 <Action onClick={() => (withSkill ? go("recall") : save(goal))}>
-                  {withSkill ? "Try without hints" : "Save daily goal"}
+                  {withSkill ? t("Try without hints") : t("Save daily goal")}
                 </Action>
               </footer>
             </>
           )}
           {screen === "recall" && (
             <>
-              <div className="eyebrow">From memory</div>
-              <h2>“Coffee, please.”</h2>
-              <p>Can you say it in Japanese?</p>
+              <div className="eyebrow">{t("From memory")}</div>
+              <h2>{t("“Coffee, please.”")}</h2>
+              <p>{t("Can you say it in Japanese?")}</p>
               <div className="hiddenPhrase" aria-hidden="true">
                 <span />
                 <span />
                 <span />
               </div>
               <footer>
-                <Action onClick={() => go("goal")}>Show answer</Action>
+                <Action onClick={() => go("goal")}>{t("Show answer")}</Action>
               </footer>
             </>
           )}
           {(screen === "goal" || editing) && (
             <>
               <div className="eyebrow">
-                {editing ? "Daily practice" : "How close were you?"}
+                {editing ? t("Daily practice") : t("How close were you?")}
               </div>
               {!editing && (
                 <>
@@ -465,47 +474,51 @@ function Kissa({ withSkill, restart, playback }) {
               )}
               {!editing && (
                 <button className="text" onClick={() => go("recall")}>
-                  Try again
+                  {t("Try again")}
                 </button>
               )}
               {time}
               <footer>
                 <Action secondary onClick={() => save(null)}>
-                  {editing && goal ? "Remove goal" : "Skip for now"}
+                  {editing && goal ? t("Remove goal") : t("Skip for now")}
                 </Action>
               </footer>
             </>
           )}
           {screen === "plan" && (
             <>
-              <div className="eyebrow good">Lesson complete</div>
+              <div className="eyebrow good">{t("Lesson complete")}</div>
               <h2>
                 {goal
-                  ? goal.split(" ")[0] + " minutes a day"
-                  : "Practice at your pace"}
+                  ? zh
+                    ? "每天练 " + t(goal)
+                    : goal.split(" ")[0] + " minutes a day"
+                  : t("Practice at your pace")}
               </h2>
               {withSkill && (
                 <button className="text" onClick={() => go("editGoal")}>
-                  {goal ? "Change" : "Choose a goal"}
+                  {goal ? t("Change") : t("Choose a goal")}
                 </button>
               )}
               <div className="nextCard">
-                <strong>Up next · {later}</strong>
+                <strong>
+                  {zh ? "下一课" : "Up next"} · {t(later)}
+                </strong>
                 <p>
                   {next
-                    ? "Review your order, then try a new phrase."
+                    ? t("Review your order, then try a new phrase.")
                     : withSkill
-                      ? "Order coffee from memory, then try tea."
-                      : "Review your order and ask for it to go."}
+                      ? t("Order coffee from memory, then try tea.")
+                      : t("Review your order and ask for it to go.")}
                 </p>
               </div>
               <footer>
                 <Action onClick={() => go(withSkill ? "again" : "next")}>
-                  {withSkill ? "Start practice" : "Start next lesson"}
+                  {withSkill ? t("Start practice") : t("Start next lesson")}
                 </Action>
                 {!withSkill && (
                   <Action secondary onClick={() => go("finish")}>
-                    Finish for today
+                    {t("Finish for today")}
                   </Action>
                 )}
               </footer>
@@ -513,14 +526,14 @@ function Kissa({ withSkill, restart, playback }) {
           )}
           {screen === "again" && (
             <>
-              <div className="eyebrow">Quick review</div>
-              <h2>Say “Coffee, please” in Japanese.</h2>
+              <div className="eyebrow">{t("Quick review")}</div>
+              <h2>{t("Say “Coffee, please” in Japanese.")}</h2>
               {attempt && <p className="translation">{phrase}</p>}
               <footer>
                 <Action
                   onClick={() => (attempt ? go("next") : setAttempt(true))}
                 >
-                  {attempt ? "Continue" : "Show answer"}
+                  {attempt ? t("Continue") : t("Show answer")}
                 </Action>
               </footer>
             </>
@@ -529,20 +542,24 @@ function Kissa({ withSkill, restart, playback }) {
             <>
               <div className="eyebrow">{later}</div>
               <h2>{japanese}</h2>
-              <p className="translation">{english}</p>
+              <p className="translation">{t(english)}</p>
               <footer>
-                <Action onClick={() => go("finish")}>Finish for today</Action>
+                <Action onClick={() => go("finish")}>
+                  {t("Finish for today")}
+                </Action>
               </footer>
             </>
           )}
           {screen === "finish" && (
             <>
-              <div className="eyebrow">Practice complete</div>
-              <h2>See you tomorrow!</h2>
-              <p>Next time, try ordering coffee from memory.</p>
+              <div className="eyebrow">
+                {zh ? "练习完成" : "Practice complete"}
+              </div>
+              <h2>{t("See you tomorrow!")}</h2>
+              <p>{t("Next time, try ordering coffee from memory.")}</p>
               <footer>
                 <Action secondary onClick={() => go("learn")}>
-                  Review the phrase
+                  {t("Review the phrase")}
                 </Action>
               </footer>
             </>
@@ -554,44 +571,65 @@ function Kissa({ withSkill, restart, playback }) {
 }
 
 function BuilderPrompt() {
+  const brief = zh ? translatedBrief : originalBrief;
   const [status, setStatus] = useState("");
   const text = useRef(null);
   async function copy() {
     try {
       await navigator.clipboard.writeText(brief.trim());
-      setStatus("Copied");
+      setStatus(t("Copied"));
     } catch {
       const range = document.createRange();
       range.selectNodeContents(text.current);
       const selection = window.getSelection();
       selection.removeAllRanges();
       selection.addRange(range);
-      setStatus("Text selected. Use your device’s Copy command.");
+      setStatus(t("Text selected. Use your device’s Copy command."));
     }
   }
   return (
-    <details className="brief" onToggle={() => setStatus("")}>
-      <summary>
-        <Terminal size={19} aria-hidden="true" />
-        <span>Design onboarding for my Japanese learning app.
-          <small>Help beginners order coffee in Tokyo.</small>
-        </span>
-        <span className="expand">Full prompt</span>
-        <ChevronDown size={18} aria-hidden="true" />
-      </summary>
-      <div className="brief-body">
-        <p ref={text}>{brief.trim()}</p>
-        <div className="brief-actions">
-          <span role="status">{status}</span>
-          <Button type="button" size="compact" className="copy" onClick={copy}>
-            <Copy size={15} aria-hidden="true" /> Copy prompt
-          </Button>
+    <div className="brief">
+      <a
+        className="language"
+        lang={zh ? "en" : "zh-CN"}
+        href={zh ? "?lang=en" : "?lang=zh"}
+      >
+        {zh ? "English" : "中文"}
+      </a>
+      <details onToggle={() => setStatus("")}>
+        <summary>
+          <Terminal size={19} aria-hidden="true" />
+          <span>
+            {t("Design onboarding for my Japanese learning app.")}
+            <small>{t("Help beginners order coffee in Tokyo.")}</small>
+          </span>
+          <span className="expand">{t("Full prompt")}</span>
+          <ChevronDown size={18} aria-hidden="true" />
+        </summary>
+        <div className="brief-body">
+          <p ref={text}>{brief.trim()}</p>
+          <div className="brief-actions">
+            <span role="status">{status}</span>
+            <Button
+              type="button"
+              size="compact"
+              className="copy"
+              onClick={copy}
+            >
+              <Copy size={15} aria-hidden="true" /> {t("Copy prompt")}
+            </Button>
+          </div>
+          <p>
+            {t(
+              "Two fresh AI chats got this brief. Only the second used the skill.",
+            )}{" "}
+            <a href="https://github.com/lumpinif/high-converting-onboarding/tree/main/demo">
+              {t("See the original designs")}
+            </a>
+          </p>
         </div>
-        <p>Two fresh AI chats got this brief. Only the second used the skill.
-          {" "}<a href="https://github.com/lumpinif/high-converting-onboarding/tree/main/demo">See the original designs</a>
-        </p>
-      </div>
-    </details>
+      </details>
+    </div>
   );
 }
 
@@ -659,11 +697,11 @@ function App() {
     <MotionConfig reducedMotion="user">
       <main>
         <h1 className="sr">
-          Compare two onboarding designs from one AI prompt.
+          {t("Compare two onboarding designs from one AI prompt.")}
         </h1>
         <audio ref={playback.player} src={coffeeOrder} preload="auto" />
         <BuilderPrompt />
-        <nav aria-label="Choose a version">
+        <nav aria-label={t("Choose a version")}>
           {[0, 1].map((i) => (
             <button
               key={i}
@@ -697,9 +735,9 @@ function App() {
           <a href="https://github.com/lumpinif/high-converting-onboarding">
             High-Converting Onboarding
           </a>{" "}
-          · Inspired by{" "}
+          {zh ? "灵感来自" : "· Inspired by"}{" "}
           <a href="https://x.com/manu_zurcher/status/2136436724754780363">
-            Manu Zürcher’s research
+            {t("Manu Zürcher’s research")}
           </a>
         </p>
       </main>

@@ -15,7 +15,12 @@ const bundle = await build({
   legalComments: "inline",
   outdir: "dist",
   metafile: true,
-  loader: { ".md": "text", ".woff2": "dataurl", ".png": "dataurl", ".mp3": "dataurl" },
+  loader: {
+    ".md": "text",
+    ".woff2": "dataurl",
+    ".png": "dataurl",
+    ".mp3": "dataurl",
+  },
   define: { "process.env.NODE_ENV": '"production"' },
 });
 const notices = new Set([
@@ -45,7 +50,10 @@ const background = wallpaper
     read(wallpaper).toString("base64") +
     ")}"
   : "";
+const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="description" content="Give an AI agent one onboarding brief. Try the two designs, with and without the skill, then copy the prompt to run your own comparison."><meta name="viewport" content="width=device-width,initial-scale=1"><title>One AI prompt, two onboarding flows · Kissa</title><style>${file("css")}${background}</style></head><body class="${dark ? "dark-wallpaper" : ""}"><div id="root"></div><script>${file("js").replaceAll("</script", "<\\/script")}</script><script type="text/plain" id="licenses">${[...notices].join("\n\n")}</script></body></html>`;
+const base = wallpaper ? "dist/kissa-desktop" : "dist/kissa";
+writeFileSync(base + ".html", html);
 writeFileSync(
-  wallpaper ? "dist/kissa-desktop.html" : "dist/kissa.html",
-  `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="description" content="Give an AI agent one onboarding brief. Try the two designs, with and without the skill, then copy the prompt to run your own comparison."><meta name="viewport" content="width=device-width,initial-scale=1"><title>One AI prompt, two onboarding flows · Kissa</title><style>${file("css")}${background}</style></head><body class="${dark ? "dark-wallpaper" : ""}"><div id="root"></div><script>${file("js").replaceAll("</script", "<\\/script")}</script><script type="text/plain" id="licenses">${[...notices].join("\n\n")}</script></body></html>`,
+  base + "-zh.html",
+  html.replace('<html lang="en">', '<html lang="zh-CN">'),
 );

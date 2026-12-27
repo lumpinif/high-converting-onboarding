@@ -1,6 +1,10 @@
 # One AI prompt, two onboarding flows
 
-[Open Kissa](https://lumpinif.github.io/high-converting-onboarding/) · [Watch the comparison](https://github.com/lumpinif/high-converting-onboarding/releases/download/v1.2.0/Onboarding.mp4) · [Download the offline demo](https://github.com/lumpinif/high-converting-onboarding/releases/download/v1.2.1/Kissa.html)
+[Open Kissa](https://lumpinif.github.io/high-converting-onboarding/) · [Watch the comparison](https://github.com/lumpinif/high-converting-onboarding/releases/download/v1.2.0/Onboarding.mp4) · [Download the offline demo](https://github.com/lumpinif/high-converting-onboarding/releases/download/v1.3.0/Kissa.html)
+
+[中文版](https://lumpinif.github.io/high-converting-onboarding/?lang=zh) · [中文视频](https://github.com/lumpinif/high-converting-onboarding/releases/download/v1.3.0/Onboarding-zh.mp4) · [中文离线版](https://github.com/lumpinif/high-converting-onboarding/releases/download/v1.3.0/Kissa-zh.html)
+
+The Mandarin edition uses Fish Audio S3 Pro with 梓轩 (Zixuan). It localizes the same designs and includes an [adapted prompt](brief.zh-CN.md). Switch languages before starting a run. Changing languages reloads the demo.
 
 Open **Full prompt** to read or copy the exact brief. The short request shown in the video and on the collapsed card summarizes it.
 

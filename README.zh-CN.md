@@ -1,12 +1,12 @@
-<a href="https://lumpinif.github.io/high-converting-onboarding/">
+<a href="https://lumpinif.github.io/high-converting-onboarding/?lang=zh">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="media/cover-dark.jpg">
-    <img src="media/cover-light.jpg" width="100%" alt="High-Converting Onboarding，帮助 AI 设计产品新手引导的 Skill">
+    <source media="(prefers-color-scheme: dark)" srcset="media/cover-zh-dark.jpg">
+    <img src="media/cover-zh-light.jpg" width="100%" alt="High-Converting Onboarding，帮助 AI 设计产品新手引导的 Skill">
   </picture>
 </a>
 
 <p align="center">
-  <a href="https://lumpinif.github.io/high-converting-onboarding/"><b>亲手试两版</b></a>　 ·　 <a href="https://github.com/lumpinif/high-converting-onboarding/releases/download/v1.2.0/Onboarding.mp4">看 29 秒短片</a>　 ·　 <a href="skills/high-converting-onboarding/references/evidence.md">研究来源</a>　 ·　 <a href="README.md">English</a>
+  <a href="https://lumpinif.github.io/high-converting-onboarding/?lang=zh"><b>亲手试两版</b></a>　 ·　 <a href="https://github.com/lumpinif/high-converting-onboarding/releases/download/v1.3.0/Onboarding-zh.mp4">看 29 秒短片</a>　 ·　 <a href="skills/high-converting-onboarding/references/evidence.md">研究来源</a>　 ·　 <a href="README.md">English</a>
 </p>
 
 **一个人走完了你的新手引导，还是不会用，怎么办？** 比如在日语学习应用里，用户能从三个选项里选对答案。真到咖啡店，店员一开口，他还是说不出来。
@@ -35,14 +35,14 @@ npx skills add lumpinif/high-converting-onboarding
 
 我们给同一模型开了两个独立对话，发了[同一份产品需求](demo/brief.md)。只有第二个对话读了 Skill。我们把两份方案做成了能操作的界面，用同一套组件、字体和插图，方便你比较。
 
-<a href="https://lumpinif.github.io/high-converting-onboarding/">
+<a href="https://lumpinif.github.io/high-converting-onboarding/?lang=zh">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="media/kissa.jpg">
-    <img src="media/compare.webp" width="100%" alt="左边先选水平和兴趣，右边直接学整句话。答对后左边显示完成，右边收起提示。">
+    <source media="(prefers-reduced-motion: reduce)" srcset="media/kissa-zh.jpg">
+    <img src="media/compare-zh.webp" width="100%" alt="左边先选水平和兴趣，右边直接学整句话。答对后左边显示完成，右边收起提示。">
   </picture>
 </a>
 
-[打开 Demo](https://lumpinif.github.io/high-converting-onboarding/)，先故意选一次 *Ocha*（茶），再改点咖啡。手机上可以在顶部切换版本，两边各自保留当前进度。展开顶部的需求卡片，可以复制完整的英文提示词。
+[打开 Demo](https://lumpinif.github.io/high-converting-onboarding/?lang=zh)，先故意选一次 *Ocha*（茶），再改点咖啡。手机上可以在顶部切换版本，两边各自保留当前进度。展开顶部的需求卡片，可以复制中文改写版提示词。[查看原始英文需求](demo/brief.md)。
 
 | 操作 | [没用 Skill](demo/without.md) | [用了 Skill](demo/with.md) |
 |---|---|---|

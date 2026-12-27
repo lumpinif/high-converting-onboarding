@@ -529,7 +529,7 @@ footer {
   font-size: 14px;
   font-weight: 480;
 }
-.brief[open] summary svg:last-child {
+.brief details[open] summary svg:last-child {
   transform: rotate(180deg);
 }
 .brief-body {
@@ -790,4 +790,27 @@ footer {
   h2 {
     font-size: 21px;
   }
+}
+.brief { position: relative; }
+.brief summary { padding-right: 93px; border-radius: 17px; }
+.language {
+  position: absolute;
+  right: 13px;
+  top: 18px;
+  padding: 9px 6px;
+  font-size: 14px;
+  color: #004eab;
+  text-decoration: none;
+}
+.language:hover { text-decoration: underline; }
+:lang(zh-CN) { letter-spacing: normal; }
+@media (max-width: 759px) {
+  .brief summary { padding-right: 75px; min-height: 58px; }
+  .language { top: 10px; right: 7px; }
+}
+.brief summary span:first-of-type, .credits {
+  text-wrap: balance;
+}
+@media (max-width: 759px) {
+  .credits:lang(zh-CN) a:first-child { display: block; }
 }
