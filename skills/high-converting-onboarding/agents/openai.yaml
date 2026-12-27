@@ -1,0 +1,4 @@
+interface:
+  display_name: "High-Converting Onboarding"
+  short_description: "Design and test a useful first product experience"
+  default_prompt: "Use $high-converting-onboarding to audit our first session and propose one test for real user success."
