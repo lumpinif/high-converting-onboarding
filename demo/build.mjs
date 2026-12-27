@@ -15,7 +15,7 @@ const bundle = await build({
   legalComments: "inline",
   outdir: "dist",
   metafile: true,
-  loader: { ".md": "text", ".woff2": "dataurl", ".png": "dataurl" },
+  loader: { ".md": "text", ".woff2": "dataurl", ".png": "dataurl", ".mp3": "dataurl" },
   define: { "process.env.NODE_ENV": '"production"' },
 });
 const notices = new Set([

@@ -1,6 +1,6 @@
 # One AI prompt, two onboarding flows
 
-[Open Kissa](https://lumpinif.github.io/high-converting-onboarding/) · [Watch the comparison](https://github.com/lumpinif/high-converting-onboarding/releases/download/v1.2.0/Onboarding.mp4) · [Download the offline demo](https://github.com/lumpinif/high-converting-onboarding/releases/download/v1.2.0/Kissa.html)
+[Open Kissa](https://lumpinif.github.io/high-converting-onboarding/) · [Watch the comparison](https://github.com/lumpinif/high-converting-onboarding/releases/download/v1.2.0/Onboarding.mp4) · [Download the offline demo](https://github.com/lumpinif/high-converting-onboarding/releases/download/v1.2.1/Kissa.html)
 
 Open **Full prompt** to read or copy the exact brief. The short request shown in the video and on the collapsed card summarizes it.
 
@@ -10,7 +10,7 @@ Try the default path in both windows. On a phone, switch versions at the top. Ea
 |---|---|---|
 | First screen | Check your level and interests. Defaults are ready. | Read or hear the order immediately. Change the defaults above the cup. |
 | First exercise | Supply the missing noun. | Choose a complete reply. |
-| Tea instead of coffee | See the tea, hear the coffee phrase if local audio is available, and retry. | See the tea, read a hint, and retry. |
+| Tea instead of coffee | See the tea, hear the coffee order, and retry. | See the tea, read a hint, and retry. |
 | After the right answer | Save a daily goal and see the next lesson. | Say the phrase without hints, reveal it, then choose or skip a goal. |
 
 The default path takes four clicks to reach the plan without the skill and five with it, excluding the wrong answer in the film. The skill moves practice earlier and asks for one extra retrieval attempt. That trade-off may help a novice. An experienced traveler may prefer the shorter route. Neither flow tests spoken pronunciation.
@@ -29,11 +29,11 @@ To isolate this idea, keep the rest of the lesson identical. Randomly show eithe
 
 We fixed the [product brief](brief.md) in commit `9a3dbc7`. Two fresh agents using the same inherited model received the same request with no parent chat. Only one received [the released skill](../skills/high-converting-onboarding/SKILL.md). They independently designed the [baseline](without.md) and [skill](with.md) storyboards. Neither saw the other answer. The files preserve the proposals with Markdown spacing normalized.
 
-One implementation uses the same controls, typography, original 3D models and device audio for both. We shortened labels, dropped an unverified time promise, added Japanese script beside the pronunciation guide and replaced the illustrated café with the same cup in both windows. We retained the proposed order, defaults, answer formats and next steps. The layouts adapt from mobile to a two-window desktop comparison.
+One implementation uses the same controls, typography, original 3D models and Japanese recording for both. We shortened labels, dropped an unverified time promise, added Japanese script beside the pronunciation guide and replaced the illustrated café with the same cup in both windows. We retained the proposed order, defaults, answer formats and next steps. The layouts adapt from mobile to a two-window desktop comparison.
 
 The film opens with a condensed illustration of the builder’s prompt. The two app windows use real browser interactions. We sampled the browser’s transitions, edited timing and added pointers, magnification and sound. The synthetic English narrator is Ethan from Fish Audio S3 Pro. [Audio credits](https://github.com/lumpinif/high-converting-onboarding/releases/download/v1.2.0/Credits.txt) include the score, café ambience and effects. An [earlier fixed view](https://github.com/lumpinif/high-converting-onboarding/releases/download/v1.1.0/Kissa-clean.mp4) omits narration and magnification.
 
-In the demo, playback uses a Japanese voice on the device when available. Otherwise the app shows a pronunciation guide. No microphone, login, analytics or notification permission is needed.
+Both versions play the same [Japanese coffee order](audio/coffee-please.mp3), generated with Fish Audio S3 Pro using the Japanese voice 陽菜 (Hina). Tap the speaker next to *Kōhī o kudasai* to hear コーヒーをください。 The recording is embedded in the HTML and works offline. Replaying starts the line over. If playback fails, the lesson shows the pronunciation in syllables. No API requests, microphone access, login or voice installation are needed.
 
 This is one pair of design outputs. The differences can reflect model variability and implementation choices. To test a product effect, assign first-time learners before entry and give each the same independent follow-up task. Keep the prompt, scoring, time window and access to hints consistent. Compare success per assigned learner, completion time, early exits and later practice.
 

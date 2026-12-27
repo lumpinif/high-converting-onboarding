@@ -15,6 +15,7 @@ import { Button } from "./ui/button";
 import { FluidHoverHighlight } from "./ui/fluid-hover-highlight";
 import { useFluidHover } from "./ui/hooks/use-fluid-hover";
 import brief from "./brief.md";
+import coffeeOrder from "./audio/coffee-please.mp3";
 import coffee from "./art/coffee.png";
 import tea from "./art/tea.png";
 import water from "./art/water.png";
@@ -110,20 +111,19 @@ function Preference({ name, values, value, onChange }) {
   );
 }
 
-function Kissa({ withSkill, restart }) {
+function Kissa({ withSkill, restart, playback }) {
   const entry = withSkill ? "learn" : "setup";
   const [screen, setScreen] = useState(entry);
   const [level, setLevel] = useState(levels[0]);
   const [interest, setInterest] = useState([topics[0]]);
   const [goal, setGoal] = useState(withSkill ? null : times[1]);
   const [wrong, setWrong] = useState(null);
-  const [spoken, setSpoken] = useState("");
+  const spoken = playback.side === withSkill ? playback.word : "";
   const editing = screen === "editGoal";
   const [attempt, setAttempt] = useState(false);
   const [history, setHistory] = useState([]);
   const body = useRef(null);
   const first = useRef(true);
-  const playback = useRef(null);
   const next = interest.find((s) => s !== "Cafés");
   const restaurant =
     interest.includes("Restaurants") && !interest.includes("Cafés");
@@ -140,55 +140,11 @@ function Kissa({ withSkill, restart }) {
     body.current.scrollTop = 0;
     body.current.focus({ preventScroll: true });
   }, [screen]);
-  function stopAudio() {
-    if (playback.current) {
-      playback.current = null;
-      window.speechSynthesis?.cancel();
-    }
-    setSpoken("");
-  }
-  useEffect(
-    () => () => {
-      if (playback.current) window.speechSynthesis?.cancel();
-    },
-    [],
-  );
   function play() {
-    stopAudio();
-    const synth = window.speechSynthesis;
-    const voices = synth
-      ?.getVoices()
-      .filter((v) => v.lang.startsWith("ja") && v.localService);
-    const voice = voices?.find((v) => v.name === "Kyoko") ?? voices?.[0];
-    if (!voice) {
-      setSpoken(syllables);
-      return;
-    }
-    const u = new SpeechSynthesisUtterance(sound.Kōhī);
-    playback.current = u;
-    u.lang = "ja-JP";
-    u.voice = voice;
-    u.rate = 0.83;
-    u.onend = () => {
-      if (playback.current === u) {
-        setSpoken("");
-        playback.current = null;
-      }
-    };
-    u.onerror = () => {
-      if (playback.current === u) {
-        playback.current = null;
-        setSpoken(syllables);
-      }
-    };
-    u.onboundary = (e) => {
-      if (playback.current === u)
-        setSpoken(
-          e.charIndex < 4 ? "Kōhī" : e.charIndex === 4 ? "o" : "kudasai",
-        );
-    };
-    synth.speak(u);
-    setSpoken("Kōhī");
+    playback.play(withSkill);
+  }
+  function stopAudio() {
+    if (playback.side === withSkill) playback.stop();
   }
   function go(target) {
     stopAudio();
@@ -240,7 +196,7 @@ function Kissa({ withSkill, restart }) {
     <button
       className="listen"
       aria-label={withSkill ? "Listen" : "Hear it again"}
-      onClick={() => play()}
+      onClick={play}
     >
       <Volume2 size={17} />
     </button>
@@ -440,7 +396,7 @@ function Kissa({ withSkill, restart }) {
                 {wrong && (
                   <>
                     {wrong} means {words[wrong]}.{" "}
-                    {withSkill
+                    {withSkill || spoken === syllables
                       ? "Look for kōhī. Try again."
                       : "Listen for kōhī. Try again."}
                   </>
@@ -457,7 +413,7 @@ function Kissa({ withSkill, restart }) {
                 <button
                   className="icon"
                   aria-label="Hear the order"
-                  onClick={() => play()}
+                  onClick={play}
                 >
                   <Volume2 size={17} />
                 </button>
@@ -639,7 +595,53 @@ function BuilderPrompt() {
   );
 }
 
+// One player for both versions so the previous example never talks over a replay.
+function useOrderPlayback() {
+  const player = useRef(null);
+  const active = useRef(null);
+  const [cue, setCue] = useState({});
+
+  function stop() {
+    if (active.current) cancelAnimationFrame(active.current.frame);
+    active.current = null;
+    player.current.pause();
+    setCue({});
+  }
+
+  function play(side) {
+    stop();
+    const audio = player.current;
+    audio.currentTime = 0;
+    const run = { word: "" };
+    active.current = run;
+    setCue({ side });
+    function tick() {
+      if (active.current !== run) return;
+      if (audio.paused || audio.ended) {
+        stop();
+        return;
+      }
+      // Word onsets in the Hina recording, including the short lead-in.
+      const t = audio.currentTime;
+      const word = t < 0.56 ? "Kōhī" : t < 0.85 ? "o" : "kudasai";
+      if (word !== run.word) {
+        run.word = word;
+        setCue({ side, word });
+      }
+      run.frame = requestAnimationFrame(tick);
+    }
+    audio.play().then(tick, () => {
+      if (active.current !== run) return;
+      active.current = null;
+      setCue({ side, word: syllables });
+    });
+  }
+
+  return { player, ...cue, play, stop };
+}
+
 function App() {
+  const playback = useOrderPlayback();
   const [runs, reset] = useState([0, 0]);
   const [view, select] = useState(0);
   useEffect(() => {
@@ -659,6 +661,7 @@ function App() {
         <h1 className="sr">
           Compare two onboarding designs from one AI prompt.
         </h1>
+        <audio ref={playback.player} src={coffeeOrder} preload="auto" />
         <BuilderPrompt />
         <nav aria-label="Choose a version">
           {[0, 1].map((i) => (
@@ -666,7 +669,7 @@ function App() {
               key={i}
               aria-pressed={view === i}
               onClick={() => {
-                window.speechSynthesis?.cancel();
+                playback.stop();
                 select(i);
               }}
             >
@@ -681,9 +684,11 @@ function App() {
               <Kissa
                 key={runs[i]}
                 withSkill={!!i}
-                restart={() =>
-                  reset((r) => r.map((x, k) => (k === i ? x + 1 : x)))
-                }
+                playback={playback}
+                restart={() => {
+                  if (playback.side === !!i) playback.stop();
+                  reset((r) => r.map((x, k) => (k === i ? x + 1 : x)));
+                }}
               />
             </div>
           ))}
@@ -701,5 +706,4 @@ function App() {
     </MotionConfig>
   );
 }
-window.speechSynthesis?.getVoices();
 createRoot(document.getElementById("root")).render(<App />);
