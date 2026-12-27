@@ -13,6 +13,14 @@ Try the default path in both windows. On a phone, switch versions at the top. Ea
 
 The default path takes four clicks to reach the plan without the skill and five with it, excluding the wrong answer in the film. The skill moves practice earlier and asks for one extra retrieval attempt. That trade-off may help a novice. An experienced traveler may prefer the shorter route. Neither flow tests spoken pronunciation.
 
+## Why the words disappear at 0:11
+
+Picking the right line from a menu and saying it to a barista are different tasks. In the second window you can try the latter privately, then check the answer. Kissa cannot tell if you spoke. A tap on **Show answer** records nothing about your ability.
+
+In a [foreign vocabulary study](https://pubmed.ncbi.nlm.nih.gov/18276894/), repeated retrieval after a correct response helped students recall words later. In [experiments with prose](https://pubmed.ncbi.nlm.nih.gov/16507066/), restudying helped more on a five-minute test, while retrieval helped more after two days or a week. Neither study tested a single prompt in onboarding.
+
+To isolate this idea, keep the rest of the lesson identical. Randomly show either the phrase again or the same short opportunity to recall it. Two days later, ask both groups to order a coffee without a word bank. Use the same scoring rule and follow-up invitation for both. Report who came back, who could do it, and who left during onboarding. Missing follow-ups leave real ability unknown.
+
 ## How the comparison was made
 
 We fixed the [product brief](brief.md) in commit `9a3dbc7`. Two fresh agents using the same inherited model received the same request with no parent chat. Only one received [the released skill](../skills/high-converting-onboarding/SKILL.md). They independently designed the [baseline](without.md) and [skill](with.md) storyboards. Neither saw the other answer. The files preserve the proposals with Markdown spacing normalized.
